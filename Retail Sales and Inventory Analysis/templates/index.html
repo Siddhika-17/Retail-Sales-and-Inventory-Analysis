@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Retail sales and inventory analysis dashboard backed by MySQL">
+  <title>RetailIQ | Sales & Inventory</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">R</span><span>RetailIQ <small style="display:block;font-size:10px;font-weight:400;color:#91a2ba">SALES & INVENTORY</small></span></div>
+    <div class="nav-label">Workspace</div>
+    <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav-item" href="#products">▤ <span>Products</span></a>
+    <a class="nav-item" href="#orders">↗ <span>Orders</span></a>
+    <div class="side-note">Retail Sales & Inventory Analysis<br>MySQL 8 · Flask · JavaScript</div>
+  </aside>
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div><div class="eyebrow">Business intelligence / Retail</div><h1>Sales & inventory overview</h1></div>
+      <div class="connection"><span id="status-dot" class="dot"></span><span id="status-text">Connecting to MySQL…</span><button id="refresh-button" class="btn secondary">Refresh</button></div>
+    </header>
+    <div id="load-error" class="notice"></div>
+    <section class="grid metrics">
+      <article class="card metric"><div class="metric-head">Total revenue <span class="metric-icon">₹</span></div><div id="metric-revenue" class="metric-value">—</div><div class="metric-foot">Across recorded orders</div></article>
+      <article class="card metric"><div class="metric-head">Orders <span class="metric-icon">↗</span></div><div id="metric-orders" class="metric-value">—</div><div class="metric-foot">Successfully recorded</div></article>
+      <article class="card metric"><div class="metric-head">Products <span class="metric-icon">▤</span></div><div id="metric-products" class="metric-value">—</div><div class="metric-foot">Active catalog items</div></article>
+      <article class="card metric"><div class="metric-head">Reorder alerts <span class="metric-icon" style="background:#fff4e6;color:#bc7416">!</span></div><div id="metric-low" class="metric-value">—</div><div id="metric-stock-foot" class="metric-foot">Products at reorder level</div></article>
+    </section>
+    <section class="grid content-grid">
+      <article class="card panel"><div class="panel-head"><div><h2>Monthly revenue</h2><div class="sub">Sales value by order month</div></div><span class="status healthy">INR</span></div><div id="revenue-chart" class="chart"><div class="loading">Loading report…</div></div><div class="legend">■ Revenue generated from the order item price captured at purchase time</div></article>
+      <article class="card panel"><div class="panel-head"><div><h2>Reorder watchlist</h2><div class="sub">Products at or below threshold</div></div></div><div id="low-stock-list" class="stock-list"><div class="loading">Loading stock…</div></div></article>
+    </section>
+    <section class="card table-card" id="products">
+      <div class="table-head"><div><h2>Product inventory</h2><div class="sub">Current stock and reorder status</div></div></div>
+      <div class="table-wrap"><table><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th>Unit price</th><th>In stock</th><th>Status</th></tr></thead><tbody id="products-body"><tr><td colspan="6" class="loading">Loading products…</td></tr></tbody></table></div>
+    </section>
+    <section class="card panel" style="margin-bottom:18px"><div class="panel-head"><div><h2>Record an order</h2><div class="sub">Calls the transactional place_order procedure in MySQL</div></div></div>
+      <form id="order-form" class="form-grid">
+        <div class="field"><label for="customer-id">Customer</label><select id="customer-id" required></select></div>
+        <div class="field"><label for="product-id">Product</label><select id="product-id" required></select></div>
+        <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" value="1" required></div>
+        <div class="field"><label for="order-date">Order date</label><input id="order-date" type="date" required></div>
+        <div><button class="btn" type="submit">Place order</button></div>
+      </form><div id="order-notice" class="notice"></div>
+    </section>
+    <section class="card table-card" id="orders">
+      <div class="table-head"><div><h2>Recent orders</h2><div class="sub">Latest order activity</div></div><a class="btn secondary" href="/api/export/orders.csv">Export CSV</a></div>
+      <div class="table-wrap"><table><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Units</th><th>Order total</th><th>Status</th></tr></thead><tbody id="orders-body"><tr><td colspan="6" class="loading">Loading orders…</td></tr></tbody></table></div>
+    </section>
+    <div class="footnote">Training portfolio project · Sample data only · No real customer information</div>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
